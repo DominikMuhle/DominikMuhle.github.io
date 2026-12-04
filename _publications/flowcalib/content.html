@@ -1,0 +1,50 @@
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="assets/teaser.png" width="100%" />
+      <p class="content has-text-justified">
+        <i><b>FlowCalib.</b> <b>Top:</b> our method uses flow matching, conditioned on the image, to turn initial noise into a FoV field that fits the camera. <b>Bottom:</b> our fitted camera models compared with the ground truth for different camera models. Unlike previous regression-based methods, our generative approach produces multiple camera hypotheses from a single image.</i>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            In this work, we present FlowCalib, a conditional generative predictor for single-image camera calibration based on flow matching. Obtaining intrinsic camera calibration from a single in-the-wild image is an ambiguous and ill-posed problem. Recent works have leveraged panoramic datasets to create diverse calibration datasets, allowing regression-based deep neural networks to predict dense per-pixel gravity or ray directions. However, these predictions are typically deterministic and therefore cannot represent multiple plausible calibrations. FlowCalib conditions a generative flow head on its representation to produce refined hypotheses of a spatially subsampled calibration field. FlowCalib's generative formulation improves point-estimation accuracy over both the original estimator and a competitive regression baseline, achieving state-of-the-art single-image calibration performance, particularly on challenging datasets with strong distortion and large fields of view ($-7\%$ angular error). Its distribution of intrinsic hypotheses provides a ray-projection uncertainty estimate valuable for geometric downstream tasks such as visual SLAM. FlowCalib's prediction accuracy, together with its ray uncertainty, reduces the ATE by up to $80\%$ for monocular SLAM.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-left">Method</h2>
+          <img src="assets/method.png" width="100%" />
+          <p class="content has-text-justified">
+            <i><b>FlowCalib's Architecture.</b> We adopt AnyCalib's architecture and replace its deterministic upsampling layer with a generative flow-matching layer. To obtain a meaningful conditioning map $\mathbf{C}$, we retrain the Light-DPT head and fine-tune the DINOv2 backbone with LoRA. The flow-matching layers generate a distribution of camera hypotheses that is valuable for downstream tasks such as visual SLAM.</i>
+          </p>
+          <h2 class="title is-3 has-text-left">Contributions</h2>
+          <div class="content has-text-justified">
+            <ul>
+              <li>We present FlowCalib, the first flow-matching approach to model-agnostic single-view camera calibration.</li>
+              <li>We exploit the flexibility of flow matching by defining a correlated Gaussian source that reflects the spatial structure of calibration fields and improves calibration accuracy over a standard i.i.d. Gaussian source.</li>
+              <li>We achieve state-of-the-art performance in single-image calibration over competitive regression baselines. The gains are largest on datasets with strong distortion and large fields of view, where we outperform previous works by up to $18\%$.</li>
+              <li>We demonstrate that the resulting distribution of calibration hypotheses provides informative predictive uncertainty and improves downstream monocular SLAM performance by up to $80\%$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

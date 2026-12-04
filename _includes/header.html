@@ -10,16 +10,16 @@
           <div class="is-size-5 header-authors">
             <div tyle="justify-content: space-between;">
               {% for author_id in page.authors %}
-              {% if site.data.authors_external[author_id.name] != nil %}
-              {% assign author = site.data.authors_external[author_id.name] %}
-              {% endif %}
-              {% if site.data.authors_internal[author_id.name] != nil %}
-              {% assign author = site.data.authors_internal[author_id.name] %}
-              {% endif %}
+              {% assign author = site.data.authors[author_id.name] %}
               <span class="author-block">
+                {% if author.website == nil %}
+                {{ author.first_name }} {{ author.middle_name }} {{ author.last_name }}<sup>{% if
+                  author_id.equal_contribution != nil %}*{% endif %}{{ author_id.affiliations }}</sup>
+                {% else %}
                 <a href="{{author.website}}" target="_blank">{{ author.first_name }} {{
                   author.middle_name }} {{ author.last_name }}</a><sup>{% if
                   author_id.equal_contribution != nil %}*{% endif %}{{ author_id.affiliations }}</sup>
+                {% endif %}
               </span>
               {% unless forloop.last %}
               <span>&nbsp;&nbsp;</span>

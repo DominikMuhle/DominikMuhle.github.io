@@ -31,3 +31,6 @@ fraunhoferivi:
 se3labs:
   long: SE3 Labs
   short: SE3 Labs
+mpiinf:
+  long: Max Planck Institute for Informatics, Saarland Informatics Campus
+  short: MPI for Informatics, SIC
