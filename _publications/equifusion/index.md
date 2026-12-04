@@ -36,6 +36,15 @@ description: "We introduce EquiFusion, the first model for SHMP that generalizes
 links:
     - name: Project Page
       link: https://ceveloper.github.io/publications/equifusion/
+    - name: Paper
+      link: https://arxiv.org/abs/2607.10984
+      style: "bi bi-file-earmark-richtext"
+    - name: Code
+      link: https://github.com/Ceveloper/EquiFusion
+      style: "bi bi-code-slash"
+    - name: Demo
+      link: https://huggingface.co/spaces/ceccurr/EquiFusion
+      style: "🤗"
 
 citation: '@inproceedings{curreli2026equifusion,
   title={EquiFusion: Kinematics-Agnostic Human Motion Prediction via Equivariant Latent Diffusions},

@@ -35,6 +35,15 @@ description: "VOCA is a Visual Odometry system with codec awareness. By leveragi
 links:
     - name: Project Page
       link: https://tum-vision.github.io/voca/
+    - name: Paper
+      link: https://arxiv.org/abs/2607.00189
+      style: "bi bi-file-earmark-richtext"
+    - name: Code
+      link: https://github.com/tum-vision/voca
+      style: "bi bi-code-slash"
+    - name: Video
+      link: https://www.youtube.com/watch?v=0uslXwlNcSw
+      style: "bi bi-youtube"
 
 citation: '@inproceedings{hilscher2026voca,
   title={VOCA: Visual Odometry with Codec Awareness},

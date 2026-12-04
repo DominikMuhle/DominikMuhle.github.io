@@ -26,6 +26,7 @@
   {% assign icon_class = default_icon %}
 {% endif %}
 
+{% comment %} icon classes ("bi bi-github") contain a space; anything else, e.g. an emoji, is shown as text {% endcomment %}
 <a class="{{ btn_class }}" href="{{ link.link }}" title="{{ link.name }}">
-  <i class="{{ icon_class }}"></i> {{ link.name }}
+  {% if icon_class contains " " %}<i class="{{ icon_class }}"></i>{% else %}<span>{{ icon_class }}</span>{% endif %} {{ link.name }}
 </a>
