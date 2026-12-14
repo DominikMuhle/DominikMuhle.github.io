@@ -39,7 +39,7 @@ links:
 
 citation: '@article{hilscher2026flowcalib,
   title={FlowCalib: Flow Matching for Single-View Camera Calibration},
-  author={Hilscher, Nouri Alexander and Muhle, Dominik and de Mayo, Mateo and Lensen, Jan-Eric and Cremers, Daniel},
+  author={Hilscher, Nouri Alexander and Muhle, Dominik and de Mayo, Mateo and Lenssen, Jan Eric and Cremers, Daniel},
   journal={arXiv preprint},
   year={2026}
 }'

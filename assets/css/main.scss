@@ -495,6 +495,8 @@ img-comparison-slider.rendered [slot='second'] {
 
 // Publication details styles
 .publication-page-content {
+    width: 100%; // not the width of the widest table, which scrolls on phones
+    box-sizing: border-box;
     max-width: 1600px;
     margin: 2em auto;
     padding: 0 20px;
@@ -887,5 +889,138 @@ img-comparison-slider.rendered [slot='second'] {
         .cv-date { padding-top: 0; }
 
         .cv-header .cv-name { font-size: 1.9rem; }
+    }
+}
+
+// Result tables on publication pages: no box, only horizontal rules as in the papers
+.results-table {
+    display: table;
+    width: auto;
+    margin: 8px auto 16px auto;
+    border-collapse: collapse;
+    border-top: 2px solid #555;
+    border-bottom: 2px solid #555;
+    background: none;
+    color: inherit;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        padding: 4px 12px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 1em;
+        font-weight: 400;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    th:first-child { text-align: left; }
+    b { font-weight: 700; }
+
+    thead { background: none; border: 0; }
+    thead th { font-weight: 600; }
+
+    tbody { border-top: 1px solid #BBB; }
+    .group th { padding-top: 8px; font-weight: 600; }
+    .reference { color: #777; }
+}
+
+// Carousel of FoV fields with draggable splits (js/field-viewer.js)
+.field-viewer {
+    margin: 16px 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    button {
+        font: inherit;
+        color: #555;
+        background: none;
+        border: 0;
+        cursor: pointer;
+
+        &:focus-visible { outline: 2px solid #235e70; outline-offset: 2px; }
+    }
+
+    .fv-tabs {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 12px;
+
+        button { padding: 6px 16px; border-bottom: 3px solid #DDD; }
+        button[aria-pressed="true"] { color: #235e70; font-weight: 600; border-bottom-color: #235e70; }
+    }
+
+    .fv-stage { width: 100%; aspect-ratio: 3 / 2; }
+    .fv-image { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+
+    .fv-outline, .fv-contour, .fv-seam, .fv-seam-outline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .fv-outline { stroke: #000; opacity: 0.55; }
+    .fv-seam { stroke: #FFF; }
+    .fv-seam-outline { stroke: #000; opacity: 0.4; }
+
+    .fv-level,
+    .fv-tag {
+        fill: #FFF;
+        stroke: #000;
+        paint-order: stroke;
+        stroke-linejoin: round;
+        dominant-baseline: central;
+        pointer-events: none;
+    }
+    .fv-level { text-anchor: middle; }
+    .fv-tag { font-weight: 600; }
+
+    .fv-knob { cursor: grab; touch-action: none; outline: none; }
+    .fv-knob:active { cursor: grabbing; }
+    .fv-knob:focus-visible .fv-disc { stroke: #235e70; stroke-width: 3; }
+    .fv-hit { fill: transparent; }
+    .fv-disc { fill: #FFF; stroke: rgba(0, 0, 0, 0.35); }
+    .fv-icon { fill: none; stroke: #235e70; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .fv-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 10px; }
+    .fv-key::before {
+        content: "";
+        display: inline-block;
+        width: 32px;
+        margin-right: 8px;
+        vertical-align: middle;
+        border-top: 3px solid currentColor;
+    }
+    .fv-key-gt::before { border-top-style: dashed; }
+    .fv-key-anycalib::before { border-top-style: dotted; }
+    .fv-hint { color: #777; }
+
+    .fv-caption { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
+    .fv-arrow { flex: none; width: 44px; height: 44px; font-size: 2rem; line-height: 1; color: #235e70; }
+    .fv-info {
+        text-align: center;
+
+        dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 0; }
+        dt { margin: 0; font-size: 0.8rem; font-weight: 400; color: #777; }
+        dd { margin: 0; }
+        .fv-best dd { font-weight: 700; }
+    }
+    .fv-dataset { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+
+    .fv-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: 8px; overflow-x: auto; padding: 3px; }
+    .fv-thumb {
+        padding: 0 0 4px 0;
+        font-size: 0.8rem;
+        border-bottom: 3px solid transparent;
+
+        img { display: block; width: 100%; height: 64px; object-fit: cover; opacity: 0.6; }
+        &:hover img, &[aria-current="true"] img { opacity: 1; }
+        &[aria-current="true"] { color: #235e70; font-weight: 600; border-bottom-color: #235e70; }
+    }
+
+    @media (max-width: 600px) {
+        .fv-tabs button { padding: 6px 8px; }
+        .fv-stage { aspect-ratio: 1; }
+        .fv-info dl { display: grid; grid-template-columns: 1fr 1fr; }
     }
 }
