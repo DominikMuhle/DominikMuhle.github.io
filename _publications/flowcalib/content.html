@@ -82,8 +82,7 @@
             Following AnyCalib's protocol, we evaluate 2000 images per dataset on perspective and distorted benchmarks, including the strongly distorted, large-FoV TUM-VI and KITTI-360.
           </p>
         </div>
-        <div class="field-viewer" data-src="assets/qualitative/"></div>
-        <script src="/js/field-viewer.js"></script>
+        <div class="field-viewer" data-view="fields" data-src="assets/qualitative/"></div>
         <p class="content has-text-justified">
           <i><b>Qualitative examples.</b> Polar angle, horizontal, and vertical FoV fields of the cameras fitted by FlowCalib and AnyCalib, against the ground truth. Contours that meet at a divider agree. Errors are median angular errors of the shown image. We show one image per dataset from the better half of FlowCalib's results.</i>
         </p>
@@ -116,16 +115,15 @@
         </p>
 
         <h3 class="title is-4 has-text-left">Uncertainty for Visual SLAM</h3>
-        <div class="columns is-vcentered">
-          <div class="column content has-text-justified">
-            <p>
-              Projecting a fixed viewing direction with each of the $50$ fitted cameras shows where it may land in the image. The spread is almost one-dimensional and radial, the direction of focal-length and distortion ambiguity. We use its covariance to weight ORB-SLAM3's reprojection residuals on TUM-VI.
-            </p>
-          </div>
-          <div class="column is-5">
-            <img src="assets/uncertainty.gif" width="100%" />
-          </div>
+        <div class="content has-text-justified">
+          <p>
+            Projecting a fixed viewing direction with each of the $50$ fitted cameras shows where it may land in the image. The spread is almost one-dimensional and radial, the direction of focal-length and distortion ambiguity. We use its covariance to weight ORB-SLAM3's reprojection residuals on TUM-VI.
+          </p>
         </div>
+        <div class="field-viewer" data-view="uncertainty" data-src="assets/qualitative/" data-start="tumvi"></div>
+        <p class="content has-text-justified">
+          <i><b>Projection uncertainty.</b> Image positions of fixed viewing directions under the cameras fitted to single hypotheses, drawn to scale. The $2\sigma$ outlines are widened by two pixels so that narrow ones stay visible. Colour shows the standard deviation along the major axis.</i>
+        </p>
         <div class="table-container">
           <table class="results-table">
             <thead>
@@ -162,3 +160,5 @@
     </div>
   </div>
 </section>
+
+<script src="/js/field-viewer.js"></script>

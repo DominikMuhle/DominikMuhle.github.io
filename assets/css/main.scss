@@ -929,7 +929,7 @@ img-comparison-slider.rendered [slot='second'] {
     .reference { color: #777; }
 }
 
-// Carousel of FoV fields with draggable splits (js/field-viewer.js)
+// Image carousels of the FlowCalib page (js/field-viewer.js)
 .field-viewer {
     margin: 16px 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -955,11 +955,24 @@ img-comparison-slider.rendered [slot='second'] {
         button[aria-pressed="true"] { color: #235e70; font-weight: 600; border-bottom-color: #235e70; }
     }
 
+    .fv-range {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 12px;
+
+        input { flex: 0 1 320px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; accent-color: #235e70; cursor: pointer; }
+        output { min-width: 10.5em; text-align: left; font-variant-numeric: tabular-nums; }
+    }
+    .fv-play { width: 36px; height: 36px; color: #235e70; }
+
     .fv-stage { width: 100%; aspect-ratio: 3 / 2; }
     .fv-image { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
 
     .fv-outline, .fv-contour, .fv-seam, .fv-seam-outline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
     .fv-outline { stroke: #000; opacity: 0.55; }
+    .fv-dots { fill: none; stroke: #FFF; stroke-linecap: round; }
     .fv-seam { stroke: #FFF; }
     .fv-seam-outline { stroke: #000; opacity: 0.4; }
 
@@ -993,6 +1006,9 @@ img-comparison-slider.rendered [slot='second'] {
     }
     .fv-key-gt::before { border-top-style: dashed; }
     .fv-key-anycalib::before { border-top-style: dotted; }
+    .fv-key-dot::before { width: 7px; height: 7px; border: 1px solid #555; border-radius: 50%; background: #FFF; }
+    .fv-key-ellipse::before { height: 9px; border: 2px solid currentColor; border-radius: 50%; }
+    .fv-scale i { display: inline-block; width: 96px; height: 8px; margin: 0 6px; }
     .fv-hint { color: #777; }
 
     .fv-caption { display: flex; align-items: center; justify-content: space-between; margin: 12px 0; }
