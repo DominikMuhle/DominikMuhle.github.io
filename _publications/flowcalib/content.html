@@ -1,7 +1,7 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <img src="assets/teaser.png" width="100%" />
+      <img src="assets/teaser.webp" width="100%" />
       <p class="content has-text-justified">
         <i><b>FlowCalib.</b> <b>Top:</b> our method uses flow matching, conditioned on the image, to turn initial noise into a FoV field that fits the camera. <b>Bottom:</b> our fitted camera models compared with the ground truth for different camera models. Unlike previous regression-based methods, our generative approach produces multiple camera hypotheses from a single image.</i>
       </p>
@@ -30,7 +30,7 @@
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h2 class="title is-3 has-text-left">Method</h2>
-          <img src="assets/method.png" width="100%" />
+          <img src="assets/method.webp" width="100%" />
           <p class="content has-text-justified">
             <i><b>FlowCalib's Architecture.</b> We adopt AnyCalib's architecture and replace its deterministic upsampling layer with a generative flow-matching layer, conditioned on the features $\mathbf{C}$ of a retrained Light-DPT head and a LoRA-fine-tuned DINOv2 backbone.</i>
           </p>
@@ -84,7 +84,7 @@
         </div>
         <div class="field-viewer" data-view="fields" data-src="assets/qualitative/"></div>
         <p class="content has-text-justified">
-          <i><b>Qualitative examples.</b> Polar angle, horizontal, and vertical FoV fields of the cameras fitted by FlowCalib and AnyCalib, against the ground truth. Contours that meet at a divider agree. Errors are median angular errors of the shown image. We show one image per dataset from the better half of FlowCalib's results.</i>
+          <i><b>Qualitative examples.</b> Polar angle, horizontal, and vertical FoV fields of the cameras fitted by FlowCalib and AnyCalib. The dashed lines are the ground truth; the closer a contour follows them, the better the calibration. Contours are $10^\circ$ apart. Errors are median angular errors of the shown image. We show one image per dataset from the better half of FlowCalib's results.</i>
         </p>
         <div class="table-container">
           <table class="results-table">

@@ -6,7 +6,7 @@ image: assets/denoise.gif
 image_mouseover: assets/predictions.gif
 
 title: "FlowCalib: Flow Matching for Single-View Camera Calibration"
-venue: arXiv, 2026
+venue: 3DV, 2027
 authors:
   - name: nourihilscher
     affiliations: "1"
@@ -37,11 +37,11 @@ links:
     - name: Project Page
       link: /publications/flowcalib/
 
-citation: '@article{hilscher2026flowcalib,
+citation: '@inproceedings{hilscher2027flowcalib,
   title={FlowCalib: Flow Matching for Single-View Camera Calibration},
   author={Hilscher, Nouri Alexander and Muhle, Dominik and de Mayo, Mateo and Lenssen, Jan Eric and Cremers, Daniel},
-  journal={arXiv preprint},
-  year={2026}
+  booktitle={International Conference on 3D Vision (3DV)},
+  year={2027}
 }'
 ---
 
